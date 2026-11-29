@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
-import { FiArrowUpRight, FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
+import { FiArrowUpRight, FiCheckCircle, FiChevronLeft, FiChevronRight, FiX } from "react-icons/fi";
 import { FaGithub } from "react-icons/fa";
 import { GraduationCap, MapPin } from "lucide-react";
 import { education } from "@/data/experience";
@@ -115,7 +115,7 @@ export default function EducationSection() {
       {/* Certificates */}
       <div className="mt-20 flex items-end justify-between gap-4 flex-wrap">
         <Rise>
-          <p className="eyebrow">Verified by HackerRank</p>
+          <p className="eyebrow">Harvard CS50 · HackerRank</p>
           <h3 className="mt-2 font-card font-bold text-[clamp(2rem,5vw,3rem)] leading-tight">
             Certificates <span className="text-[var(--text-3)] text-[0.6em]">/{certificates.length}</span>
           </h3>
@@ -162,7 +162,10 @@ export default function EducationSection() {
               </button>
               <span className="mt-5 flex items-center justify-between gap-3">
                 <span className="font-card text-lg font-bold text-[var(--card-ink)] leading-tight">{c.name}</span>
-                <a href={c.href} target="_blank" rel="noreferrer" aria-label={`${c.name} on GitHub`} className="btn-ink w-9 h-9 shrink-0"><FiArrowUpRight /></a>
+                <a href={c.verify ?? c.href} target="_blank" rel="noreferrer"
+                  aria-label={c.verify ? `Verify ${c.name} on ${c.issuer}` : `${c.name} on GitHub`}
+                  title={c.verify ? "Verify certificate" : "View on GitHub"}
+                  className="btn-ink w-9 h-9 shrink-0"><FiArrowUpRight /></a>
               </span>
             </LuxeCard>
           </motion.div>
@@ -224,6 +227,10 @@ export default function EducationSection() {
                   <span className="block text-sm text-[var(--text-3)]">{shown.issuer}</span>
                 </span>
                 <span className="flex gap-2 shrink-0">
+                  {shown.verify && (
+                    <a href={shown.verify} target="_blank" rel="noreferrer" aria-label="Verify certificate" title="Verify certificate"
+                      className="btn-line px-4 h-10 text-sm"><FiCheckCircle /> Verify</a>
+                  )}
                   <a href={shown.href} target="_blank" rel="noreferrer" aria-label="View on GitHub" className="btn-line w-10 h-10"><FaGithub /></a>
                   <button type="button" onClick={close} aria-label="Close" className="btn-gold w-10 h-10"><FiX /></button>
                 </span>

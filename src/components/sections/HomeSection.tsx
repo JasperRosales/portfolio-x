@@ -160,7 +160,7 @@ export default function HomeSection({ go }: { go: (id: SectionId) => void }) {
         <div className="panel mt-8 p-8 sm:p-10 grid grid-cols-2 md:grid-cols-5 gap-y-10 gap-x-4 justify-items-center">
           <StatChip value={projects.length} label="Personal builds" color="#b3202a" delay={0} />
           <StatChip value={orgProjects.length} label="CICS Balayan projects" color="#1f4fa8" delay={0.08} />
-          <StatChip value={certificates.length} label="HackerRank certificates" color="#141414" delay={0.16} />
+          <StatChip value={certificates.length} label="Certificates" color="#141414" delay={0.16} />
           <StatChip value={badges.length} label="Course badges" color="#2f8f4e" delay={0.24} />
           <StatChip value={otherExperience.length} label="Leadership roles" color="#8c6a22" delay={0.32} />
         </div>

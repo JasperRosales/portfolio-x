@@ -16,24 +16,29 @@ export interface Credential {
   issuer: string;
   src: string;
   href: string;
+  /** Issuer's own verification page, when the certificate has one. */
+  verify?: string;
 }
 
 type Folder = "certificates" | "badges";
 
-const make = (folder: Folder, file: string, name: string, issuer: string): Credential => ({
+const make = (folder: Folder, file: string, name: string, issuer: string, verify?: string): Credential => ({
   file,
   name,
   issuer,
   src: `${RAW}/${folder}/${encodeURIComponent(file)}`,
   href: `${REPO_URL}/blob/main/${folder}/${encodeURIComponent(file)}`,
+  verify,
 });
 
-const CERTS: [string, string][] = [
-  ["software_engineer_certificate_page-0001.jpg", "Software Engineer"],
-  ["sql_advanced_certificate_page-0001.jpg", "SQL (Advanced)"],
-  ["frontend_developer_react certificate_page-0001.jpg", "Frontend Developer (React)"],
-  ["problem_solving_intermediate certificate_page-0001.jpg", "Problem Solving (Intermediate)"],
-  ["javascript_intermediate certificate_page-0001.jpg", "JavaScript (Intermediate)"],
+const CERTS: [string, string, string, string?][] = [
+  ["cs50x_certificate.png", "CS50x: Introduction to Computer Science", "Harvard CS50",
+    "https://cs50.harvard.edu/certificates/1351d83c-5599-4023-b9eb-a729d406dc39"],
+  ["software_engineer_certificate_page-0001.jpg", "Software Engineer", "HackerRank"],
+  ["sql_advanced_certificate_page-0001.jpg", "SQL (Advanced)", "HackerRank"],
+  ["frontend_developer_react certificate_page-0001.jpg", "Frontend Developer (React)", "HackerRank"],
+  ["problem_solving_intermediate certificate_page-0001.jpg", "Problem Solving (Intermediate)", "HackerRank"],
+  ["javascript_intermediate certificate_page-0001.jpg", "JavaScript (Intermediate)", "HackerRank"],
 ];
 
 const BADGES: [string, string, string][] = [
@@ -66,16 +71,16 @@ const BADGES: [string, string, string][] = [
   ["introduction-to-greenhouse-gas-accounting-for-it.png", "Greenhouse Gas Accounting for IT", "Cisco"],
 ];
 
-export const staticCertificates = CERTS.map(([f, n]) => make("certificates", f, n, "HackerRank"));
+export const staticCertificates = CERTS.map(([f, n, i, v]) => make("certificates", f, n, i, v));
 export const staticBadges = BADGES.map(([f, n, i]) => make("badges", f, n, i));
 
 const IMAGE = /\.(png|jpe?g|webp|gif|svg)$/i;
 
-/** "frontend_developer_react certificate_page-0001.jpg" → "Frontend Developer React" */
+/** "frontend_developer_react certificate_page-0001.jpg" → "Frontend Developer React" (also strips "_certificate") */
 function prettify(file: string) {
   return file
     .replace(IMAGE, "")
-    .replace(/[_ ]?certificate[_ ]?page-\d+$/i, "")
+    .replace(/[_ ]?certificate([_ ]?page-\d+)?$/i, "")
     .replace(/[-_]+/g, " ")
     .trim()
     .replace(/\b\w/g, (c) => c.toUpperCase());
@@ -115,7 +120,7 @@ export function useGithubCredentials() {
 
   useEffect(() => {
     const ctrl = new AbortController();
-    listFolder("certificates", ctrl.signal).then((l) => setCertificates(merge("certificates", staticCertificates, l, "HackerRank")));
+    listFolder("certificates", ctrl.signal).then((l) => setCertificates(merge("certificates", staticCertificates, l, "Certificate")));
     listFolder("badges", ctrl.signal).then((l) => setBadges(merge("badges", staticBadges, l, "Course badge")));
     return () => ctrl.abort();
   }, []);

@@ -1,4 +1,4 @@
-import { VscCode, VscOrganization, VscLightbulb, VscHeart, VscLightbulbAutofix, VscRocket, VscChip } from 'react-icons/vsc';
+import { VscCode, VscOrganization, VscLightbulb, VscHeart, VscLightbulbAutofix, VscRocket, VscChip, VscMortarBoard } from 'react-icons/vsc';
 import type { ReactNode } from 'react';
 
 export interface KeyAchievement {
@@ -8,6 +8,11 @@ export interface KeyAchievement {
 }
 
 export const keyAchievements: KeyAchievement[] = [
+  {
+    icon: <VscMortarBoard />,
+    title: 'Harvard CS50x Certified',
+    description: "Completed Harvard's CS50x: Introduction to Computer Science, including ten problem sets and a final project, Protect the Baby, a browser canvas game",
+  },
   {
     icon: <VscCode />,
     title: 'HackerRank Achiever',
