@@ -89,14 +89,14 @@ export default function EducationSection() {
           <h3 className="mt-2 font-card font-bold text-[clamp(2rem,5vw,3rem)] leading-tight">Achievements</h3>
         </Rise>
         <p className="mt-2 font-card italic text-lg text-[var(--text-3)]">A straight flush in hearts.</p>
-        <ol className="mt-9 grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+        <ol className="mt-9 grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
           {keyAchievements.map((a, i) => (
             <motion.li
               key={a.title}
               initial={still ? false : { opacity: 0, y: 50, rotate: (i % 2 ? 1 : -1) * 8 }}
               whileInView={{ opacity: 1, y: 0, rotate: 0 }}
               viewport={{ once: true, margin: "-40px 0px" }}
-              transition={{ type: "spring", stiffness: 150, damping: 18, delay: (i % 4) * 0.07 }}
+              transition={{ type: "spring", stiffness: 150, damping: 18, delay: (i % 3) * 0.07 }}
               className="h-full"
             >
               <LuxeCard tone="noir" rank={RANKS[i]} suit="♥" className="h-full">
@@ -135,8 +135,11 @@ export default function EducationSection() {
         </div>
       </div>
 
+      {/* On sm+ the rail is the content width (plus a small bleed for the tilt), and
+          cards are sized so whole cards fill it: nothing is sliced at the right edge.
+          scroll-padding keeps snapped cards on the heading's left edge. */}
       <div ref={railRef} onScroll={updateEdges}
-        className="no-scrollbar -mx-4 sm:-mx-8 mt-6 px-4 sm:px-8 pt-4 pb-10 flex gap-6 overflow-x-auto snap-x snap-mandatory">
+        className="no-scrollbar -mx-4 px-4 scroll-px-4 sm:-mx-3 sm:px-3 sm:scroll-px-3 mt-6 pt-4 pb-10 flex gap-6 overflow-x-auto snap-x snap-mandatory">
         {certificates.map((c, i) => (
           <motion.div
             key={c.file}
@@ -145,7 +148,7 @@ export default function EducationSection() {
             whileHover={still ? undefined : { rotate: 0, y: -8 }}
             viewport={{ once: true }}
             transition={{ type: "spring", stiffness: 160, damping: 20, delay: still ? 0 : i * 0.06 }}
-            className="snap-start shrink-0 w-[80vw] max-w-[380px] sm:w-[380px]"
+            className="snap-start shrink-0 w-[80vw] max-w-[380px] sm:max-w-none sm:w-[calc((100%-1.5rem)/2)] lg:w-[calc((100%-3rem)/3)]"
           >
             <LuxeCard tilt={false} label={c.issuer} bodyClassName="px-6 pt-5 pb-6">
               <button
@@ -155,7 +158,7 @@ export default function EducationSection() {
                 aria-label={`Enlarge ${c.name} certificate`}
               >
                 <img src={c.src} alt={`${c.issuer} ${c.name} certificate`} loading="lazy" decoding="async"
-                  className="block w-full aspect-[1.414] object-cover" />
+                  className="block w-full aspect-[2481/1890] object-cover" />
               </button>
               <span className="mt-5 flex items-center justify-between gap-3">
                 <span className="font-card text-lg font-bold text-[var(--card-ink)] leading-tight">{c.name}</span>

@@ -1,4 +1,4 @@
-import { VscCode, VscOrganization, VscLightbulb, VscHeart, VscLightbulbAutofix } from 'react-icons/vsc';
+import { VscCode, VscOrganization, VscLightbulb, VscHeart, VscLightbulbAutofix, VscRocket, VscChip } from 'react-icons/vsc';
 import type { ReactNode } from 'react';
 
 export interface KeyAchievement {
@@ -29,9 +29,19 @@ export const keyAchievements: KeyAchievement[] = [
     description: 'Won the Maze Mastery coding competition with my team, competing against students from freshman to senior year levels',
   },
   {
+    icon: <VscChip />,
+    title: 'AMD Hackathon Participant',
+    description: 'Granted the chance, together with my team, to participate and compete in the AMD Hackathon',
+  },
+  {
     icon: <VscOrganization />,
     title: 'CICS Github Community Founder',
     description: 'Founded the College of Informatics and Computing Sciences Balayan Github Community, managing merges and repositories for student collaboration',
+  },
+  {
+    icon: <VscRocket />,
+    title: 'Nexus Founder',
+    description: 'Established Nexus Innovators, an organization for CICS students that competes in and champions problem solving through technical advancements',
   },
   {
     icon: <VscHeart />,
