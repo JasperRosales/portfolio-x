@@ -34,6 +34,8 @@ const make = (folder: Folder, file: string, name: string, issuer: string, verify
 const CERTS: [string, string, string, string?][] = [
   ["cs50x_certificate.png", "CS50x: Introduction to Computer Science", "Harvard CS50",
     "https://cs50.harvard.edu/certificates/1351d83c-5599-4023-b9eb-a729d406dc39"],
+  ["cs50_cybersecurity_certificate.png", "CS50's Introduction to Cybersecurity", "Harvard CS50",
+    "https://cs50.harvard.edu/certificates/ac813a18-dd85-49e4-a138-748b51149875"],
   ["software_engineer_certificate_page-0001.jpg", "Software Engineer", "HackerRank"],
   ["sql_advanced_certificate_page-0001.jpg", "SQL (Advanced)", "HackerRank"],
   ["frontend_developer_react certificate_page-0001.jpg", "Frontend Developer (React)", "HackerRank"],
