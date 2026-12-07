@@ -77,19 +77,6 @@ export const orgProjects: OrgProject[] = [
     tint: "#30a46c",
   },
   {
-    title: "Atty",
-    category: "Client",
-    repo: "Atty",
-    cover: "/projects/cicsbalayan/atty.webp",
-    tagline: "Faster attendance for school events",
-    description:
-      "Admins sign in with a PIN and record attendance by SR-Code. A Next.js server forwards requests to a Google Apps Script API over Google Sheets, so the secrets never reach the browser.",
-    techStack: ["Next.js", "TypeScript", "Apps Script", "Google Sheets"],
-    liveUrl: "https://atty-balayan.vercel.app",
-    commits: 10,
-    tint: "#ff801f",
-  },
-  {
     title: "Forma",
     category: "Hackathon",
     repo: "hackathon-gitogether",
