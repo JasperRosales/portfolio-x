@@ -8,6 +8,7 @@ import {
   FaRobot,
   FaProjectDiagram,
   FaTerminal,
+  FaRoad,
 } from "react-icons/fa";
 import { GiPlasticDuck } from "react-icons/gi";
 
@@ -27,7 +28,7 @@ export interface Project {
   logo?: string;
   /** Private repository: no code link is shown */
   isPrivate?: boolean;
-  platform: "Web" | "Android";
+  platform: "Web" | "Android" | "Desktop";
   badge?: string;
   techStack: string[];
   githubUrl?: string;
@@ -93,6 +94,7 @@ export const projects: Project[] = [
       "Zoih connects to a PC over SSH through a private Tailscale network and runs a coding agent CLI headless in the chosen project: Claude Code, Copilot, OpenCode, Antigravity, or a custom command. Answers and tool calls stream back as a chat. It also has a live shell, an SFTP file browser, and usage limits for every agent. It started as a TypeScript CLI agent and grew into a native app.",
     icon: FaTerminal,
     tint: "#ff801f",
+    cover: "/projects/zoih/chat.webp",
     logo: "/projects/zoih/logo.webp",
     platform: "Android",
     isPrivate: true,
@@ -103,6 +105,29 @@ export const projects: Project[] = [
       "Read-only, Edits or Full autonomy chosen up front",
       "Live shell with a pseudo-terminal and an SFTP file browser",
       "Connection banner that explains what's wrong",
+    ],
+  },
+  {
+    title: "Freeway",
+    category: "Personal",
+    tagline: "Free AI models for OpenCode in one click",
+    description:
+      "A desktop app that pools free AI tiers and plugs them into OpenCode, with each model sized to its real context window.",
+    fullDescription:
+      "Freeway wires three tools together so a coding agent runs on free models. It starts FreeLLMAPI in Docker to pool free tiers and track every quota, registers it in OmniRoute as a provider with fallback combos, and writes an OpenCode provider where each model carries its real context window, so OpenCode compacts before a provider rejects the prompt. With no accounts it already serves dozens of models, and every free key you paste in unlocks more.",
+    icon: FaRoad,
+    tint: "#00664f",
+    cover: "/projects/freeway/overview.webp",
+    logo: "/projects/freeway/logo.webp",
+    platform: "Desktop",
+    isPrivate: true,
+    techStack: ["Electron", "Node.js", "Docker", "OmniRoute", "FreeLLMAPI"],
+    features: [
+      "One button starts both services, fetches the free models, configures OpenCode and tests a real request",
+      "Fallback combos for the smartest, fastest and longest-context free models",
+      "Context and output limits for every model written into OpenCode",
+      "Paste a free provider key and Freeway checks it, then syncs the new models",
+      "The same pipeline as a CLI: freeway up, status and add-key",
     ],
   },
   {

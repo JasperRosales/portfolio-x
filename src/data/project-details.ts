@@ -172,6 +172,44 @@ export const projectDetails: Partial<Record<ProjectTitle, ProjectDetail>> = {
       },
     ],
   },
+  Zoih: {
+    imageGallery: [
+      {
+        imageSrc: "/projects/zoih/chat.webp",
+        imageAlt: "Zoih chat with Claude Code",
+        imageDescription: "A chat in a project: the agent's tool calls stream in as it works, then its answer with a code block.",
+      },
+      {
+        imageSrc: "/projects/zoih/drawer.webp",
+        imageAlt: "Zoih navigation drawer",
+        imageDescription: "The drawer switches projects and opens the team mode, shell, file transfer, usage and settings.",
+      },
+      {
+        imageSrc: "/projects/zoih/usage.webp",
+        imageAlt: "Zoih usage screen",
+        imageDescription: "Limits and stats for every agent: Claude Code session and weekly use, Copilot requests, and OpenCode and Antigravity totals.",
+      },
+      {
+        imageSrc: "/projects/zoih/shell.webp",
+        imageAlt: "Zoih live shell",
+        imageDescription: "A live shell on the PC with quick keys for Ctrl-C, Tab, history and common commands.",
+      },
+    ],
+  },
+  Freeway: {
+    imageGallery: [
+      {
+        imageSrc: "/projects/freeway/overview.webp",
+        imageAlt: "Freeway after a sync",
+        imageDescription: "Highway signs show the route OpenCode, OmniRoute, FreeLLMAPI. Each setup step is an exit that reports what it did.",
+      },
+      {
+        imageSrc: "/projects/freeway/models-keys.webp",
+        imageAlt: "Freeway models and provider keys",
+        imageDescription: "The models OpenCode gets, each with its context window, next to the free providers you can unlock with a key.",
+      },
+    ],
+  },
   PetPal: {
     imageGallery: [
       {

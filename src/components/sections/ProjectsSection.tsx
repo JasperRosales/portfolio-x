@@ -121,9 +121,15 @@ function OrgCard({ p, index, suit }: { p: OrgProject; index: number; suit: Suit 
     >
       <div className="luxe-window aspect-[16/10] grid place-items-center"
         style={{ background: `radial-gradient(circle at 30% 15%, color-mix(in srgb, ${p.tint} 60%, var(--felt)), var(--felt-deep) 78%)` }}>
-        <span className="felt-grain absolute inset-0 opacity-60" />
-        <span aria-hidden className="absolute -right-3 -bottom-12 text-[9.5rem] leading-none text-white/10 transition-transform duration-700 group-hover:-rotate-12">{suit}</span>
-        <span className="relative font-card italic font-bold text-[3.4rem] text-[var(--ivory)] [text-shadow:0_4px_14px_rgba(0,0,0,.5)]">{monogram}</span>
+        {p.cover ? (
+          <img src={p.cover} alt={`${p.title} screenshot`} loading="lazy" className="absolute inset-0 w-full h-full object-cover object-top transition-transform duration-700 group-hover:scale-[1.06]" />
+        ) : (
+          <>
+            <span className="felt-grain absolute inset-0 opacity-60" />
+            <span aria-hidden className="absolute -right-3 -bottom-12 text-[9.5rem] leading-none text-white/10 transition-transform duration-700 group-hover:-rotate-12">{suit}</span>
+            <span className="relative font-card italic font-bold text-[3.4rem] text-[var(--ivory)] [text-shadow:0_4px_14px_rgba(0,0,0,.5)]">{monogram}</span>
+          </>
+        )}
         <span className="absolute left-2.5 top-2.5 max-w-[85%] truncate rounded-full bg-black/70 text-[var(--gold-hi)] px-2.5 py-0.5 text-[11px] font-semibold">
           cicsbalayan/{p.repo}
         </span>

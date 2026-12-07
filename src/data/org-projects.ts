@@ -14,6 +14,8 @@ export interface OrgProject {
   description: string;
   techStack: string[];
   liveUrl?: string;
+  /** Screenshot of the live site */
+  cover?: string;
   commits: number;
   /** Accent colour for the card face */
   tint: string;
@@ -26,6 +28,7 @@ export const orgProjects: OrgProject[] = [
     title: "DP Blast Generator",
     category: "Client",
     repo: "db-blast-generator",
+    cover: "/projects/cicsbalayan/db-blast-generator.webp",
     tagline: "Display-picture blasts for every student org",
     description:
       "Upload a photo, rotate and zoom it, pick an SSC, CICS or CET frame, and add your name and year level for a ready-made caption. Everything renders in the browser with the Canvas API.",
@@ -38,6 +41,7 @@ export const orgProjects: OrgProject[] = [
     title: "ALIANCICS Digital Showcase",
     category: "Client",
     repo: "digital-showcase-web",
+    cover: "/projects/cicsbalayan/digital-showcase-web.webp",
     tagline: "A student-run gallery of apps and projects",
     description:
       "Students add their own apps through a pull request, so the showcase doubles as a hands-on Git and GitHub lesson for the community.",
@@ -50,6 +54,7 @@ export const orgProjects: OrgProject[] = [
     title: "Medical Certificate System",
     category: "Client",
     repo: "Automated-Medical-Certificate-System-",
+    cover: "/projects/cicsbalayan/medical-certificate.webp",
     tagline: "Automated certificates for the campus nurse office",
     description:
       "Students fill in a medical form online, the nurse office reviews it on an admin page, and the system produces the signed medical certificate.",
@@ -59,21 +64,10 @@ export const orgProjects: OrgProject[] = [
     tint: "#e5484d",
   },
   {
-    title: "PiTech",
-    category: "Client",
-    repo: "PiTech",
-    tagline: "A phone-and-PC photo booth for events",
-    description:
-      "A logged-in phone becomes the booth camera and a PC becomes its live preview over WebRTC with Supabase Realtime signaling. Photos are framed, zoomed, saved and exported at 1080 × 1080.",
-    techStack: ["React", "TypeScript", "WebRTC", "Supabase", "Framer Motion"],
-    liveUrl: "https://pitech.vercel.app",
-    commits: 30,
-    tint: "#f5b300",
-  },
-  {
     title: "CICS Balayan Website",
     category: "Client",
     repo: "cics-main-page",
+    cover: "/projects/cicsbalayan/cics-main-page.webp",
     tagline: "The college's home on the web",
     description:
       "The main site of the College of Informatics and Computing Sciences, Balayan campus, where students reach the organization's and department's services online.",
@@ -86,6 +80,7 @@ export const orgProjects: OrgProject[] = [
     title: "Atty",
     category: "Client",
     repo: "Atty",
+    cover: "/projects/cicsbalayan/atty.webp",
     tagline: "Faster attendance for school events",
     description:
       "Admins sign in with a PIN and record attendance by SR-Code. A Next.js server forwards requests to a Google Apps Script API over Google Sheets, so the secrets never reach the browser.",
@@ -95,21 +90,10 @@ export const orgProjects: OrgProject[] = [
     tint: "#ff801f",
   },
   {
-    title: "Guide Gave Me You",
-    category: "Client",
-    repo: "map-view",
-    tagline: "A 3D campus map for freshmen",
-    description:
-      "Explore the campus in 3D, search for buildings and offices, and jump the camera straight to them with details for each location.",
-    techStack: ["Next.js", "Three.js", "TypeScript", "shadcn/ui"],
-    liveUrl: "https://guide-gave-me-you.vercel.app",
-    commits: 9,
-    tint: "#12a594",
-  },
-  {
     title: "Forma",
     category: "Hackathon",
     repo: "hackathon-gitogether",
+    cover: "/projects/cicsbalayan/forma.webp",
     tagline: "AI virtual fitting for online shops",
     description:
       "Built at the GitTogether hackathon: virtual try-on and personalised outfit suggestions to help retailers sell more and keep shoppers engaged.",
