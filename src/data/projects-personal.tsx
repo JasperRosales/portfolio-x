@@ -4,7 +4,6 @@ import {
   FaBookOpen,
   FaCloud,
   FaGitAlt,
-  FaMonument,
   FaPaw,
   FaProjectDiagram,
   FaRoad,
@@ -242,29 +241,6 @@ export const personalProjects: Project[] = [
       "Zero-enumeration forgot-password and timing-flattened login",
       "Argon2id hashing and SHA-256-hashed tokens at rest",
       "A documented threat model and architecture guide",
-    ],
-  },
-  {
-    title: "Aevora",
-    category: "Personal",
-    tagline: "Cemetery management with a 3D plot map",
-    description:
-      "A full-stack cemetery management system: a staff dashboard for plots, reservations, payments and agreements, and a mobile-first portal where families reserve a plot.",
-    fullDescription:
-      "Aevora runs a cemetery's day-to-day work in one app. Staff get a desktop dashboard for reservations, clients, payments, agreements and reports, plus a cemetery map generated from the plot records: in 3D with three.js or flat in 2D, with its own park layout for each cemetery and a builder that lays out a whole block of plots at once. Families use a mobile-first portal to browse available plots on the map, reserve one, pay or upload proof, and follow their reservations and documents. The React app talks to a Hono API deployed as a Neon Function beside its Postgres database, with Neon Auth for sign-in and object storage for reservation documents.",
-    icon: FaMonument,
-    tint: "#7d8b5e",
-    platform: "Web",
-    isPrivate: true,
-    techStack: ["React", "TypeScript", "three.js", "Hono", "Neon Postgres", "Drizzle"],
-    liveUrl: "https://aevora-iota.vercel.app",
-    features: [
-      "3D and 2D cemetery map generated from the plot records, with a layout per cemetery",
-      "Plot-grid builder: whole sections of rows and columns with a shared type, size and price",
-      "Reservations, clients, payments and agreements, with document uploads",
-      "Mobile-first client portal to browse, reserve and pay for a plot",
-      "Database-backed notifications and revenue reports",
-      "Role-based sign-in for staff, admins and clients",
     ],
   },
   {
