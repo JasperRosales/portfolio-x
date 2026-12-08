@@ -295,4 +295,33 @@ export const projectDetails: Partial<Record<ProjectTitle, ProjectDetail>> = {
       },
     ],
   },
+  Aevora: {
+    imageGallery: [
+      {
+        imageSrc: "/projects/aevora/map.webp",
+        imageAlt: "Aevora 3D cemetery map",
+        imageDescription: "The staff cemetery map: a 3D park generated from the plot records, with sections, plot status colours, filters and a details panel.",
+      },
+      {
+        imageSrc: "/projects/aevora/overview.webp",
+        imageAlt: "Aevora staff dashboard overview",
+        imageDescription: "The staff overview: plot counts by status, occupancy, quick actions, recent reservations and the information-checking queue.",
+      },
+      {
+        imageSrc: "/projects/aevora/reports.webp",
+        imageAlt: "Aevora reports page",
+        imageDescription: "Reports: monthly and weekly revenue, plot status breakdown and reservations by status, with report generation by type, month and cemetery.",
+      },
+      {
+        imageSrc: "/projects/aevora/portal-home.webp",
+        imageAlt: "Aevora client portal home",
+        imageDescription: "The families' mobile portal: pending payments, their reserved plot and the next reservation at a glance.",
+      },
+      {
+        imageSrc: "/projects/aevora/portal-plots.webp",
+        imageAlt: "Aevora client portal plot map",
+        imageDescription: "Families choose a plot on the same 3D map from their phone, or switch to a list of what is available.",
+      },
+    ],
+  },
 };

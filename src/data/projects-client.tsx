@@ -39,11 +39,11 @@ export const clientProjects: Project[] = [
       "Aevora runs a cemetery's day-to-day work in one app. Staff get a desktop dashboard for reservations, clients, payments, agreements and reports, plus a cemetery map generated from the plot records: in 3D with three.js or flat in 2D, with its own park layout for each cemetery and a builder that lays out a whole block of plots at once. Families use a mobile-first portal to browse available plots on the map, reserve one, pay or upload proof, and follow their reservations and documents. The React app talks to a Hono API deployed as a Neon Function beside its Postgres database, with Neon Auth for sign-in and object storage for reservation documents.",
     icon: FaMonument,
     tint: "#7d8b5e",
+    cover: "/projects/aevora/map.webp",
     platform: "Web",
     badge: "Client work",
     isPrivate: true,
     techStack: ["React", "TypeScript", "three.js", "Hono", "Neon Postgres", "Drizzle"],
-    liveUrl: "https://aevora-iota.vercel.app",
     features: [
       "3D and 2D cemetery map generated from the plot records, with a layout per cemetery",
       "Plot-grid builder: whole sections of rows and columns with a shared type, size and price",
