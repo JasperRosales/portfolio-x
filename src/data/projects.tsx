@@ -9,6 +9,10 @@ import {
   FaProjectDiagram,
   FaTerminal,
   FaRoad,
+  FaBookOpen,
+  FaCloud,
+  FaTshirt,
+  FaShieldAlt,
 } from "react-icons/fa";
 import { GiPlasticDuck } from "react-icons/gi";
 
@@ -28,7 +32,7 @@ export interface Project {
   logo?: string;
   /** Private repository: no code link is shown */
   isPrivate?: boolean;
-  platform: "Web" | "Android" | "Desktop";
+  platform: "Web" | "Android" | "Desktop" | "CLI" | "API";
   badge?: string;
   techStack: string[];
   githubUrl?: string;
@@ -248,6 +252,97 @@ export const projects: Project[] = [
     ],
   },
   {
+    title: "Rust Learnings",
+    category: "Personal",
+    tagline: "An interactive course I built to master Rust",
+    description:
+      "A free, dependency-free web course following the roadmap.sh Rust track, with 68 lessons, 400+ runnable examples and 22 visualizations.",
+    fullDescription:
+      "When I set out to learn Rust properly, I turned the roadmap.sh Rust roadmap into the course I wished existed: 68 lessons across 15 sections, from ownership and lifetimes to async Tokio, macros and a networking track ending in a multi-room chat server. It is plain HTML, CSS and vanilla ES-module JavaScript with zero dependencies. More than 400 Rust examples are editable and runnable — Run sends the code to the official Rust Playground and shows the compiler output inline — and every example is machine-verified against the real compiler in CI, with flags for code that intentionally fails to compile. 22 step-through visualizations animate ownership moves, borrow timelines, memory layout and the async executor.",
+    icon: FaBookOpen,
+    tint: "#b0530a",
+    cover: "/projects/rust-learnings/home.png",
+    platform: "Web",
+    techStack: ["JavaScript", "HTML", "CSS", "Rust"],
+    githubUrl: "https://github.com/JasperRosales/rust-learnings",
+    liveUrl: "https://jasperrosales.github.io/rust-learnings/",
+    features: [
+      "68 lessons in 15 sections, plus an 11-lesson networking and sockets track",
+      "400+ editable examples that run against the real Rust Playground",
+      "Every code block machine-verified in CI, including ones that must fail to compile",
+      "22 step-through visualizations: ownership moves, borrow timelines, stack and heap",
+      "Per-lesson exercises, quizzes and progress tracking with JSON export",
+      "Search, light/dark themes, and no frameworks or build step",
+    ],
+  },
+  {
+    title: "Stratos",
+    category: "Personal",
+    tagline: "A mini cloud platform in a single Rust binary",
+    description:
+      "Deploy an app from a source directory and Stratos builds it, supervises the process, health-checks it, streams logs and tracks CPU and RAM.",
+    fullDescription:
+      "Stratos is a self-contained PaaS, like a tiny Heroku. Point it at a source directory and it auto-detects the stack — Node, Rust, Python or a static site — builds it, allocates a port and supervises the running process with auto-restart and graceful shutdown. A Docker driver can do the same job with auto-generated Dockerfiles. Health checks and CPU/RAM metrics run on a schedule, logs stream live over Server-Sent Events, and a full REST API with API-key auth ties it together, driven by a CLI: deploy, status, logs, stop, set-var. It is deployed for real on Render's free plan.",
+    icon: FaCloud,
+    tint: "#00a2c7",
+    platform: "CLI",
+    techStack: ["Rust", "Tokio", "Axum", "SQLite", "Docker"],
+    githubUrl: "https://github.com/JasperRosales/stratos",
+    liveUrl: "https://stratos-wydv.onrender.com",
+    features: [
+      "Auto-detected builds for Node, Rust, Python and static sites",
+      "Process supervisor with auto-restart backoff, or a Docker driver that writes its own Dockerfiles",
+      "Live log streaming over Server-Sent Events",
+      "Health checks every 10s and CPU/RAM metrics every 5s, with 24h retention",
+      "Multi-environment apps with masked environment variables",
+      "Boot reconciliation that cleans up orphans after a server restart",
+    ],
+  },
+  {
+    title: "vfit",
+    category: "Personal",
+    tagline: "A virtual fitting room powered by my own ML pipeline",
+    description:
+      "A self-hosted virtual try-on API: send a photo of a person and a garment, get back them wearing it, with LoRA fine-tuning on your own photos.",
+    fullDescription:
+      "vfit is my machine learning model for virtual fitting, served as an API. It runs the open-weights FASHN VTON v1.5 diffusion model (~1B parameters) on GPUs rented by the second from Modal, scaling to zero when idle so the whole thing fits in free-tier credits. On top of the base model I built a LoRA fine-tuning pipeline in plain PyTorch — no PEFT library — that trains a personal adapter on your own photos, with pose and body parsing for dataset prep and a holdout evaluation that scores the adapter against the base model. A FastAPI service wraps it all behind a REST endpoint, with a TypeScript client for web and React Native.",
+    icon: FaTshirt,
+    tint: "#d6409f",
+    platform: "API",
+    techStack: ["Python", "PyTorch", "LoRA", "FastAPI", "Modal", "TypeScript"],
+    githubUrl: "https://github.com/JasperRosales/vfit",
+    features: [
+      "Virtual try-on: person photo plus garment photo in, dressed result out",
+      "From-scratch LoRA in plain PyTorch, injected into the model's attention layers",
+      "Fine-tune a personal adapter from your own photos, on an L4 GPU by the second",
+      "Holdout evaluation with side-by-side comparison grids and error reports",
+      "Scales to zero on Modal: 1,000 training steps cost one to two GPU-hours",
+      "TypeScript client library for web, Node and React Native",
+    ],
+  },
+  {
+    title: "AuthForge",
+    category: "Personal",
+    tagline: "A self-hosted Auth0 in one Rust service",
+    description:
+      "Authentication-as-a-service backend: apps register with it and get signup, login, JWTs, rotating refresh tokens, email verification and password reset.",
+    fullDescription:
+      "AuthForge is a multi-tenant auth server I built to learn how authentication systems really work under the hood. Each registered app gets an isolated user pool and audience-bound JWTs. Security is treated as a design problem, not an afterthought: Argon2id password hashing, 15-minute access tokens with single-use rotating refresh tokens whose reuse revokes the whole token family, zero-enumeration forgot-password responses, and timing-flattened login with a dummy hash for unknown users. It ships six documentation pages, including a security threat model.",
+    icon: FaShieldAlt,
+    tint: "#8e4ec6",
+    platform: "API",
+    techStack: ["Rust", "Axum", "PostgreSQL", "SQLx", "Argon2", "JWT"],
+    githubUrl: "https://github.com/JasperRosales/authforge",
+    features: [
+      "Multi-tenancy: per-app user pools, secrets and audience-bound tokens",
+      "Rotating single-use refresh tokens with reuse detection and family revocation",
+      "Email verification and password reset with hashed, single-use tokens",
+      "Zero-enumeration forgot-password and timing-flattened login",
+      "Argon2id hashing and SHA-256-hashed tokens at rest",
+      "A documented threat model and architecture guide",
+    ],
+  },
+  {
     title: "GasNet",
     category: "Client",
     tagline: "Decision support and POS for an LPG distributor",
@@ -261,7 +356,6 @@ export const projects: Project[] = [
     platform: "Web",
     badge: "Client work",
     techStack: ["React", "TypeScript", "Vite", "Supabase", "Gemini API"],
-    liveUrl: "https://gasnet-admin-demo.vercel.app",
     features: [
       "Staff POS with receipts and transaction history",
       "Branch dashboard with KPIs and sales targets",

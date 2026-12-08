@@ -267,4 +267,18 @@ export const projectDetails: Partial<Record<ProjectTitle, ProjectDetail>> = {
       },
     ],
   },
+  "Rust Learnings": {
+    imageGallery: [
+      {
+        imageSrc: "/projects/rust-learnings/home.png",
+        imageAlt: "Rust Learnings home page",
+        imageDescription: "The course home: 68 lessons across 15 sections, with progress tracking and a searchable lesson list.",
+      },
+      {
+        imageSrc: "/projects/rust-learnings/lesson.png",
+        imageAlt: "Rust Learnings ownership lesson",
+        imageDescription: "A lesson page with editable, runnable Rust examples, step-through visualizations, and exercises.",
+      },
+    ],
+  },
 };
