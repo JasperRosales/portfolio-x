@@ -281,4 +281,18 @@ export const projectDetails: Partial<Record<ProjectTitle, ProjectDetail>> = {
       },
     ],
   },
+  "git-started": {
+    imageGallery: [
+      {
+        imageSrc: "/projects/git-started/home.webp",
+        imageAlt: "git-started home page",
+        imageDescription: "The course home: 16 lessons in 7 groups, from setup to mastery drills, with progress shown up top.",
+      },
+      {
+        imageSrc: "/projects/git-started/lesson.webp",
+        imageAlt: "git-started pull request lesson",
+        imageDescription: "A lesson on the full pull-request workflow in the terminal, with terminal-styled code blocks and copy buttons.",
+      },
+    ],
+  },
 };
