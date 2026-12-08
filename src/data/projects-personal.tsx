@@ -4,6 +4,7 @@ import {
   FaBookOpen,
   FaCloud,
   FaGitAlt,
+  FaLinux,
   FaPaw,
   FaProjectDiagram,
   FaRoad,
@@ -150,6 +151,28 @@ export const personalProjects: Project[] = [
       "Colour and stem-count meanings",
       "Watering, sunlight and care guides",
       "Favourites for quick access",
+    ],
+  },
+  {
+    title: "Linux Learnings",
+    category: "Personal",
+    tagline: "A Linux course I wrote the way I wish it was taught",
+    description:
+      "A free, dependency-free web course following the roadmap.sh Linux track, with 47 lessons of real commands and real output, quizzes and checklists.",
+    fullDescription:
+      "After building my Rust course I turned the roadmap.sh Linux roadmap into a companion course: 47 lessons across 17 sections, from your first ls to systemd units, disk management, firewalls, shell scripting and Docker. It is plain HTML, CSS and vanilla ES-module JavaScript with zero dependencies and no build step. There is deliberately no fake embedded terminal — every code block shows the exact command and a second block shows what it actually prints on a Debian/Ubuntu machine, with copy buttons so you can try it on a real one. Every lesson ends with an exercise with a hidden solution, a quiz that explains its answers, and a checklist; ticking those fills in a visual roadmap, with progress stored in the browser and exportable as JSON.",
+    icon: FaLinux,
+    tint: "#3dd68c",
+    platform: "Web",
+    techStack: ["JavaScript", "HTML", "CSS"],
+    githubUrl: "https://github.com/JasperRosales/linux-learnings",
+    liveUrl: "https://jasperrosales.github.io/linux-learnings/",
+    features: [
+      "47 lessons in 17 sections, in roadmap.sh/linux order, from first commands to Docker",
+      "Every command shown with its real output — copy buttons, no simulated terminal",
+      "Quizzes that explain answers and per-lesson ability checklists",
+      "Visual roadmap that fills in as lessons turn green, with progress export/import",
+      "Search, light/dark themes, and no frameworks or build step",
     ],
   },
   {
