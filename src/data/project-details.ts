@@ -253,20 +253,6 @@ export const projectDetails: Partial<Record<ProjectTitle, ProjectDetail>> = {
       },
     ],
   },
-  Cann: {
-    imageGallery: [
-      {
-        imageSrc: "/projects/cann/flow-editor.webp",
-        imageAlt: "Cann flow editor",
-        imageDescription: "The flow editor: a schedule trigger followed by app actions, here a daily agenda sent from Google Calendar through Gmail.",
-      },
-      {
-        imageSrc: "/projects/cann/templates.webp",
-        imageAlt: "Cann flow templates",
-        imageDescription: "Ready-made templates to start from, each showing the apps it connects and when it runs.",
-      },
-    ],
-  },
   "Rust Learnings": {
     imageGallery: [
       {

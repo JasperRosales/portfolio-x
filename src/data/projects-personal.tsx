@@ -6,7 +6,6 @@ import {
   FaGitAlt,
   FaLink,
   FaLinux,
-  FaProjectDiagram,
   FaRoad,
   FaRobot,
   FaSeedling,
@@ -85,28 +84,6 @@ export const personalProjects: Project[] = [
       "Push replies, exact-time reminders and a daily briefing",
       "Voice mode, home-screen widget, and Share to isha",
       "Practice exams generated from your notes, PDFs or slides",
-    ],
-  },
-  {
-    title: "Cann",
-    category: "Personal",
-    tagline: "Automation pipelines across 1,000+ apps",
-    description:
-      "Chain app actions into flows that run on demand, once, every few minutes, or daily, straight from an Android phone.",
-    fullDescription:
-      "Cann builds automations on top of Composio. A flow is a list of tool calls that run in order, and each step can use earlier results. Describe a flow in plain words and the AI finds the right tools and builds the steps for you. Flows run manually or on a schedule with WorkManager, and results land in a Runs tab and as notifications.",
-    icon: FaProjectDiagram,
-    tint: "#ff8a3d",
-    cover: "/projects/cann/flow-editor.webp",
-    logo: "/projects/cann/logo.webp",
-    platform: "Android",
-    isPrivate: true,
-    techStack: ["Kotlin", "Jetpack Compose", "WorkManager", "Composio"],
-    features: [
-      "Flows that run manually, once, every N minutes, or daily",
-      "Pass results between steps with templates like {{step1.path}}",
-      "Build or edit a flow by describing it in plain words",
-      "Connect app accounts with managed OAuth",
     ],
   },
   {
