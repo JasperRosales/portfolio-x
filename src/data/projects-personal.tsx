@@ -6,7 +6,6 @@ import {
   FaGitAlt,
   FaLink,
   FaLinux,
-  FaPaw,
   FaProjectDiagram,
   FaRoad,
   FaRobot,
@@ -62,28 +61,6 @@ export const personalProjects: Project[] = [
       "Context and output limits for every model written into OpenCode",
       "Paste a free provider key and Freeway checks it, then syncs the new models",
       "The same pipeline as a CLI: freeway up, status and add-key",
-    ],
-  },
-  {
-    title: "PetPal",
-    category: "Personal",
-    tagline: "A pixel pet that grows from your real steps",
-    description:
-      "An offline-first habit game. Raise a pet with your steps and battle friends nearby over Bluetooth or a hotspot.",
-    fullDescription:
-      "PetPal turns habits into a game with no account and no internet needed. Your pet levels up from real step counts, learns moves, and fights friends in local 1v1 or 2v2 battles over Bluetooth or LAN. There's also a co-op ten-floor raid dungeon. Pet and move docs are generated straight from the game data.",
-    icon: FaPaw,
-    tint: "#30a46c",
-    cover: "/projects/petpal/home.webp",
-    logo: "/projects/petpal/logo.webp",
-    platform: "Android",
-    techStack: ["Kotlin Multiplatform", "Compose", "Room", "Koin", "Bluetooth"],
-    githubUrl: "https://github.com/JasperRosales/petpal",
-    features: [
-      "Pet growth driven by the step sensor",
-      "Local battles over Bluetooth or LAN, 1v1 and Duo 2v2",
-      "Co-op raid dungeon with a boss floor",
-      "In-app updates from GitHub releases",
     ],
   },
   {
