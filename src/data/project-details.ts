@@ -295,6 +295,20 @@ export const projectDetails: Partial<Record<ProjectTitle, ProjectDetail>> = {
       },
     ],
   },
+  Tether: {
+    imageGallery: [
+      {
+        imageSrc: "/projects/tether/panel.png",
+        imageAlt: "Tether VS Code panel",
+        imageDescription: "The Tether panel in VS Code, showing the workspace bridge and its coding-agent workflow.",
+      },
+      {
+        imageSrc: "/projects/tether/sidebar.png",
+        imageAlt: "Tether VS Code sidebar",
+        imageDescription: "The Tether sidebar in VS Code, providing access to the extension's workspace tools and controls.",
+      },
+    ],
+  },
   Aevora: {
     imageGallery: [
       {

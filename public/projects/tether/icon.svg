@@ -1,0 +1,83 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 256 256">
+  <!-- Tether: a white node (the web AI) tied to a red node (your editor) by one cord,
+       on a raised neumorphic disc. Rendered to PNG by scripts/make-icons.cjs. -->
+  <defs>
+    <linearGradient id="tile" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0" stop-color="#232327"/>
+      <stop offset="1" stop-color="#0b0b0d"/>
+    </linearGradient>
+    <linearGradient id="disc" x1="0.15" y1="0.1" x2="0.85" y2="0.95">
+      <stop offset="0" stop-color="#2b2b30"/>
+      <stop offset="1" stop-color="#121215"/>
+    </linearGradient>
+    <linearGradient id="cord" x1="0" y1="1" x2="1" y2="0">
+      <stop offset="0.12" stop-color="#f4f4f6"/>
+      <stop offset="0.5" stop-color="#f08a8c"/>
+      <stop offset="0.88" stop-color="#e5232f"/>
+    </linearGradient>
+    <radialGradient id="white" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#ffffff"/>
+      <stop offset="0.55" stop-color="#e9e9ee"/>
+      <stop offset="1" stop-color="#a9a9b2"/>
+    </radialGradient>
+    <radialGradient id="red" cx="0.36" cy="0.32" r="0.75">
+      <stop offset="0" stop-color="#ff7a7f"/>
+      <stop offset="0.5" stop-color="#e5232f"/>
+      <stop offset="1" stop-color="#8e0f19"/>
+    </radialGradient>
+
+    <!-- Soft UI: a light shadow up-left and a deep one down-right. -->
+    <filter id="raised" x="-40%" y="-40%" width="180%" height="180%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="9" result="blur"/>
+      <feOffset in="blur" dx="10" dy="10" result="down"/>
+      <feFlood flood-color="#000000" flood-opacity="0.85"/>
+      <feComposite in2="down" operator="in" result="dark"/>
+      <feOffset in="blur" dx="-8" dy="-8" result="up"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.10"/>
+      <feComposite in2="up" operator="in" result="light"/>
+      <feMerge><feMergeNode in="dark"/><feMergeNode in="light"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+
+    <!-- A groove pressed into the disc: shadow inside its top-left edge. -->
+    <filter id="pressed" x="-20%" y="-20%" width="140%" height="140%">
+      <feComponentTransfer in="SourceAlpha" result="inverse">
+        <feFuncA type="table" tableValues="1 0"/>
+      </feComponentTransfer>
+      <feGaussianBlur in="inverse" stdDeviation="3.5" result="blur"/>
+      <feOffset in="blur" dx="4" dy="4" result="shift"/>
+      <feFlood flood-color="#000000" flood-opacity="0.95"/>
+      <feComposite in2="shift" operator="in"/>
+      <feComposite in2="SourceAlpha" operator="in" result="inner"/>
+      <feOffset in="blur" dx="-3" dy="-3" result="shift2"/>
+      <feFlood flood-color="#ffffff" flood-opacity="0.08"/>
+      <feComposite in2="shift2" operator="in"/>
+      <feComposite in2="SourceAlpha" operator="in" result="inner2"/>
+      <feMerge><feMergeNode in="SourceGraphic"/><feMergeNode in="inner"/><feMergeNode in="inner2"/></feMerge>
+    </filter>
+
+    <filter id="node" x="-60%" y="-60%" width="220%" height="220%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="5" result="blur"/>
+      <feOffset in="blur" dx="5" dy="6" result="down"/>
+      <feFlood flood-color="#000000" flood-opacity="0.8"/>
+      <feComposite in2="down" operator="in" result="dark"/>
+      <feMerge><feMergeNode in="dark"/><feMergeNode in="SourceGraphic"/></feMerge>
+    </filter>
+    <filter id="glow" x="-80%" y="-80%" width="260%" height="260%">
+      <feGaussianBlur stdDeviation="7"/>
+    </filter>
+  </defs>
+
+  <rect width="256" height="256" rx="58" fill="url(#tile)"/>
+  <rect x="1.5" y="1.5" width="253" height="253" rx="56.5" fill="none" stroke="#ffffff" stroke-opacity="0.06" stroke-width="3"/>
+
+  <circle cx="128" cy="128" r="90" fill="url(#disc)" filter="url(#raised)"/>
+
+  <!-- groove, cord, nodes -->
+  <path d="M 84 172 C 58 122, 198 134, 172 84" fill="none" stroke="#0c0c0e" stroke-width="26" stroke-linecap="round" filter="url(#pressed)"/>
+  <path d="M 84 172 C 58 122, 198 134, 172 84" fill="none" stroke="url(#cord)" stroke-width="9" stroke-linecap="round"/>
+  <circle cx="172" cy="84" r="26" fill="#e5232f" opacity="0.55" filter="url(#glow)"/>
+  <circle cx="84" cy="172" r="22" fill="url(#white)" filter="url(#node)"/>
+  <circle cx="172" cy="84" r="22" fill="url(#red)" filter="url(#node)"/>
+  <ellipse cx="77" cy="164" rx="8" ry="5" fill="#ffffff" opacity="0.9" transform="rotate(-35 77 164)"/>
+  <ellipse cx="165" cy="76" rx="8" ry="5" fill="#ffffff" opacity="0.45" transform="rotate(-35 165 76)"/>
+</svg>

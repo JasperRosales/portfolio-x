@@ -4,6 +4,7 @@ import {
   FaBookOpen,
   FaCloud,
   FaGitAlt,
+  FaLink,
   FaLinux,
   FaPaw,
   FaProjectDiagram,
@@ -287,6 +288,29 @@ export const personalProjects: Project[] = [
       "Terminal-styled code blocks with one-click copy",
       "Search across every lesson with Ctrl K, plus progress tracking",
       "Light and dark themes, no framework and no build step",
+    ],
+  },
+  {
+    title: "Tether",
+    category: "Personal",
+    tagline: "Use free web AI chats as coding agents in VS Code",
+    description:
+      "A local-first bridge that lets ChatGPT, Claude and other web AI chats work directly in your VS Code workspace, without an API key.",
+    fullDescription:
+      "Tether connects a free web AI chat to your local development workspace. A Rust server exposes tools for reading and editing files, searching the project and running commands. A browser extension detects tool calls in AI replies, executes them locally and sends the results back into the chat. The VS Code extension presents proposed file changes as reviewable diffs, asks before commands run, and provides diagnostics and editor context. The same tools are also available through an HTTP or stdio MCP server.",
+    icon: FaLink,
+    tint: "#e5232f",
+    cover: "/projects/tether/icon.svg",
+    logo: "/projects/tether/icon.svg",
+    platform: "Desktop",
+    techStack: ["Rust", "TypeScript", "JavaScript", "VS Code API", "MCP"],
+    features: [
+      "Use ChatGPT, Claude, Gemini, DeepSeek, Grok and other web chats as coding agents",
+      "Browser extension detects tool calls, runs them locally and returns results to the chat",
+      "Rust server provides file, search, shell and workspace tools",
+      "VS Code diff review and approval for file edits and commands",
+      "HTTP and stdio MCP server support for other compatible clients",
+      "Workspace sandboxing, secret-file protection and local-only server access",
     ],
   },
 ];
