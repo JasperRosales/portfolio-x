@@ -99,7 +99,7 @@ export const personalProjects: Project[] = [
     cover: "/projects/flori/home.webp",
     platform: "Web",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    githubUrl: "https://github.com/JasperRosales/Flori",
+    isPrivate: true,
     liveUrl: "https://flori-lovat.vercel.app",
     features: [
       "Search by name, colour, or meaning",
@@ -121,7 +121,7 @@ export const personalProjects: Project[] = [
     cover: "/projects/linux-learnings/home.png",
     platform: "Web",
     techStack: ["JavaScript", "HTML", "CSS"],
-    githubUrl: "https://github.com/JasperRosales/linux-learnings",
+    isPrivate: true,
     liveUrl: "https://jasperrosales.github.io/linux-learnings/",
     features: [
       "47 lessons in 17 sections, in roadmap.sh/linux order, from first commands to Docker",
@@ -144,7 +144,7 @@ export const personalProjects: Project[] = [
     cover: "/projects/rust-learnings/home.png",
     platform: "Web",
     techStack: ["JavaScript", "HTML", "CSS", "Rust"],
-    githubUrl: "https://github.com/JasperRosales/rust-learnings",
+    isPrivate: true,
     liveUrl: "https://jasperrosales.github.io/rust-learnings/",
     features: [
       "68 lessons in 15 sections, plus an 11-lesson networking and sockets track",
@@ -168,7 +168,7 @@ export const personalProjects: Project[] = [
     cover: "/projects/stratos/home.png",
     platform: "CLI",
     techStack: ["Rust", "Tokio", "Axum", "SQLite", "Docker"],
-    githubUrl: "https://github.com/JasperRosales/stratos",
+    isPrivate: true,
     liveUrl: "https://stratos-wydv.onrender.com",
     features: [
       "Auto-detected builds for Node, Rust, Python and static sites",
@@ -193,7 +193,6 @@ export const personalProjects: Project[] = [
     platform: "API",
     isPrivate: true,
     techStack: ["Python", "PyTorch", "LoRA", "FastAPI", "Modal", "TypeScript"],
-    githubUrl: "https://github.com/JasperRosales/vfit",
     features: [
       "Virtual try-on: person photo plus garment photo in, dressed result out",
       "From-scratch LoRA in plain PyTorch, injected into the model's attention layers",
@@ -216,7 +215,7 @@ export const personalProjects: Project[] = [
     cover: "/projects/authforge/home.png",
     platform: "API",
     techStack: ["Rust", "Axum", "PostgreSQL", "SQLx", "Argon2", "JWT"],
-    githubUrl: "https://github.com/JasperRosales/authforge",
+    isPrivate: true,
     features: [
       "Multi-tenancy: per-app user pools, secrets and audience-bound tokens",
       "Rotating single-use refresh tokens with reuse detection and family revocation",
@@ -239,7 +238,7 @@ export const personalProjects: Project[] = [
     cover: "/projects/git-started/home.webp",
     platform: "Web",
     techStack: ["JavaScript", "HTML", "CSS", "Markdown"],
-    githubUrl: "https://github.com/JasperRosales/git-started",
+    isPrivate: true,
     features: [
       "16 lessons in 7 groups, from setup to bisect and hooks",
       "A full pull-request workflow without opening the GitHub website",

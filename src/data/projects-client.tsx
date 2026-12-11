@@ -6,34 +6,10 @@ import {
   FaLeaf,
   FaMonument,
   FaSeedling,
-  FaStore,
 } from "react-icons/fa";
 import type { Project } from "./projects";
 
-export const clientProjects: Project[] = [
-  {
-    title: "GasNet",
-    category: "Client",
-    tagline: "Decision support and POS for an LPG distributor",
-    description:
-      "An admin dashboard and staff point-of-sale for CJG LPG Trading, with AI insights on sales and inventory.",
-    fullDescription:
-      "GasNet runs day-to-day operations for CJG LPG Trading's cylinder distribution. Staff record sales and print receipts from the POS, while the admin dashboard tracks branches, inventory, transactions and sales targets. An analytics page uses Gemini to turn the numbers into sales recommendations.",
-    icon: FaStore,
-    tint: "#0091ff",
-    cover: "/projects/gasnet/gn_admin_analytics.webp",
-    platform: "Web",
-    badge: "Client work",
-    isPrivate: true,
-    techStack: ["React", "TypeScript", "Vite", "Supabase", "Gemini API"],
-    features: [
-      "Staff POS with receipts and transaction history",
-      "Branch dashboard with KPIs and sales targets",
-      "AI-generated sales insights and recommendations",
-      "Inventory, product catalog, and report export",
-    ],
-  },
-  {
+export const clientProjects: Project[] = [  {
     title: "EquipLink",
     category: "Client",
     tagline: "Campus equipment borrowing, from request to return",
@@ -47,7 +23,7 @@ export const clientProjects: Project[] = [
     platform: "Desktop",
     badge: "Client work",
     techStack: ["Java", "Swing", "FlatLaf", "PostgreSQL"],
-    githubUrl: "https://github.com/JasperRosales/EQUIPLINK",
+    isPrivate: true,
     features: [
       "Five roles: borrower, ICT staff, facility staff, admin and campus director",
       "Borrowing requests with venue, schedule, purpose and equipment quantities",
@@ -70,7 +46,7 @@ export const clientProjects: Project[] = [
     platform: "Desktop",
     badge: "Client work",
     techStack: ["Java", "JavaFX", "WebView", "HTML/CSS", "REST API"],
-    githubUrl: "https://github.com/JasperRosales/annabelle",
+    isPrivate: true,
     features: [
       "Two service channels: JusticeCare legal support and ThoMatt mental health",
       "Chat with auto-reply, photo attachments and verified professional profiles",
@@ -94,7 +70,7 @@ export const clientProjects: Project[] = [
     platform: "Desktop",
     badge: "Client work",
     techStack: ["Kotlin", "Compose Desktop", "SQLite", "PDFBox"],
-    githubUrl: "https://github.com/JasperRosales/radix",
+    isPrivate: true,
     features: [
       "Dependency graph that traces each requirement to its root document",
       "'Why this order': the algorithm's steps explained with every decision named",
@@ -118,7 +94,7 @@ export const clientProjects: Project[] = [
     platform: "Desktop",
     badge: "Client work",
     techStack: ["Kotlin", "Compose Desktop", "SQLite", "Gradle"],
-    githubUrl: "https://github.com/JasperRosales/desktop-app-oop",
+    isPrivate: true,
     features: [
       "Farm tour and fruit-picking bookings with tickets, receipts and check-in",
       "Marketplace with stock limits, 4-step checkout and cash on delivery",

@@ -23,7 +23,7 @@ export const hackathonProjects: Project[] = [
     platform: "Android",
     badge: "DSH Hacks V2",
     techStack: ["Kotlin Multiplatform", "Compose", "Gemini API", "Ktor"],
-    githubUrl: "https://github.com/JasperRosales/script-doctor",
+    isPrivate: true,
     features: [
       "Structured transcription of drug, strength, route, frequency and duration",
       "Confidence rating and alternate readings for every medication",
@@ -46,8 +46,7 @@ export const hackathonProjects: Project[] = [
     platform: "Web",
     badge: "Next Byte Hacks V5",
     techStack: ["Next.js", "TypeScript", "Gemini API", "Pyodide", "Monaco"],
-    githubUrl: "https://github.com/JasperRosales/quack-overflow",
-    liveUrl: "https://quack-overflow-bice.vercel.app",
+    isPrivate: true,
     features: [
       "Question-only duck chat with a four-step hint ladder",
       "Leak guard using Smith-Waterman alignment plus an LLM judge",
@@ -71,7 +70,7 @@ export const hackathonProjects: Project[] = [
     platform: "Android",
     badge: "Hackathon",
     techStack: ["Kotlin Multiplatform", "Compose", "Room", "Koin", "Bluetooth"],
-    githubUrl: "https://github.com/JasperRosales/petpal",
+    isPrivate: true,
     features: [
       "Pet growth driven by the step sensor",
       "Local battles over Bluetooth or LAN, 1v1 and Duo 2v2",
@@ -93,7 +92,7 @@ export const hackathonProjects: Project[] = [
     platform: "Web",
     badge: "Hackathon",
     techStack: ["JavaScript", "Canvas 2D", "HTML", "CSS"],
-    githubUrl: "https://github.com/JasperRosales/astra",
+    isPrivate: true,
     liveUrl: "https://jasperrosales.github.io/astra/",
     features: [
       "Entries become stars coloured by mood",
