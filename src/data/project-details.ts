@@ -324,4 +324,57 @@ export const projectDetails: Partial<Record<ProjectTitle, ProjectDetail>> = {
       },
     ],
   },
+  EquipLink: {
+    imageGallery: [
+      {
+        imageSrc: "/projects/equiplink/login.webp",
+        imageAlt: "EquipLink sign-in screen",
+        imageDescription: "The sign-in screen. Every account maps to one of five roles, from borrower to campus director.",
+      },
+      {
+        imageSrc: "/projects/equiplink/dashboard.webp",
+        imageAlt: "EquipLink dashboard",
+        imageDescription: "The staff dashboard: equipment counts, request queues and recent borrowing activity at a glance.",
+      },
+      {
+        imageSrc: "/projects/equiplink/inventory.webp",
+        imageAlt: "EquipLink equipment inventory",
+        imageDescription: "The equipment inventory with availability status, condition and category filtering.",
+      },
+      {
+        imageSrc: "/projects/equiplink/requests.webp",
+        imageAlt: "EquipLink borrowing requests",
+        imageDescription: "The borrowing request queue, where ICT and facility staff check availability and assign quantities.",
+      },
+      {
+        imageSrc: "/projects/equiplink/transaction-history.webp",
+        imageAlt: "EquipLink transaction history",
+        imageDescription: "The transaction history of completed loans, with release and return condition records for reporting.",
+      },
+    ],
+  },
+  TalkCare: {
+    imageGallery: [
+      {
+        imageSrc: "/projects/annabelle/welcome.webp",
+        imageAlt: "TalkCare landing page",
+        imageDescription: "The landing page introducing TalkCare's two service channels: JusticeCare legal support and ThoMatt mental health.",
+      },
+      {
+        imageSrc: "/projects/annabelle/dashboard.webp",
+        imageAlt: "TalkCare client dashboard",
+        imageDescription: "The client dashboard: pending reports, upcoming sessions and notifications at a glance.",
+      },
+      {
+        imageSrc: "/projects/annabelle/chat.webp",
+        imageAlt: "TalkCare chat",
+        imageDescription: "A JusticeCare chat with an assigned attorney, with photo attachments and an auto-reply while they wait.",
+      },
+      {
+        imageSrc: "/projects/annabelle/services.webp",
+        imageAlt: "TalkCare services",
+        imageDescription: "The services screen, where clients pick a channel and start a report or book a session.",
+      },
+    ],
+  },
 };
