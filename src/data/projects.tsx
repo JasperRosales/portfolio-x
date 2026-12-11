@@ -30,3 +30,6 @@ export interface Project {
 
 // One file per category; the Projects section shows one category at a time.
 export const projects: Project[] = [...hackathonProjects, ...personalProjects, ...clientProjects];
+
+// My favourite builds, in the order they appear under the Favorites filter.
+export const favoriteTitles = ["Tether", "Freeway", "Isha", "Zoih"];

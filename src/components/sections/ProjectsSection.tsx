@@ -1,14 +1,17 @@
 import { useCallback, useState } from "react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Github, ExternalLink, X, Lock, GitCommitHorizontal, ArrowUpRight } from "lucide-react";
-import { projects, type Project, type ProjectCategory } from "@/data/projects";
+import { projects, favoriteTitles, type Project, type ProjectCategory } from "@/data/projects";
 import { projectDetails, type ProjectImageDetail } from "@/data/project-details";
 import { orgProjects, ORG_URL, type OrgProject } from "@/data/org-projects";
 import { Overlay, Page, SectionTitle } from "@/components/casino/ui";
 import LuxeCard, { Ornament, isRedSuit, type Suit } from "@/components/casino/LuxeCard";
 
+type FilterId = ProjectCategory | "Favorites";
+
 /** Each filter is a suit, and its cards are dealt A, 2, 3… in order. */
-const FILTERS: { id: ProjectCategory; suit: Suit; blurb: string }[] = [
+const FILTERS: { id: FilterId; suit: Suit; blurb: string }[] = [
+  { id: "Favorites", suit: "♠", blurb: "The four builds I'm proudest of, dealt in order." },
   { id: "Hackathon", suit: "♦", blurb: "Built against the clock, for prizes and judges." },
   { id: "Personal", suit: "♣", blurb: "Apps I build for myself and use every day." },
   { id: "Client", suit: "♥", blurb: "Work for a business, and the tools I build for the CICS Balayan campus community." },
@@ -259,12 +262,20 @@ const allItems: Item[] = [
   ...orgProjects.map((p) => ({ kind: "org" as const, p })),
 ];
 
+/** My favourites in their pinned order: Tether, Freeway, Isha, Zoih. */
+const favoriteItems: Item[] = favoriteTitles
+  .map((title) => allItems.find((it): it is Extract<Item, { kind: "mine" }> => it.kind === "mine" && it.p.title === title))
+  .filter((it): it is Extract<Item, { kind: "mine" }> => !!it);
+
+const itemsFor = (filter: FilterId): Item[] =>
+  filter === "Favorites" ? favoriteItems : allItems.filter((it) => it.p.category === filter);
+
 export default function ProjectsSection() {
-  const [filter, setFilter] = useState<ProjectCategory>("Hackathon");
+  const [filter, setFilter] = useState<FilterId>("Favorites");
   const [selected, setSelected] = useState<Project | null>(null);
   const close = useCallback(() => setSelected(null), []);
   const current = FILTERS.find((f) => f.id === filter)!;
-  const visible = allItems.filter((it) => it.p.category === filter);
+  const visible = itemsFor(filter);
 
   return (
     <Page>
@@ -272,13 +283,13 @@ export default function ProjectsSection() {
         rank="J"
         eyebrow="Jack of spades"
         title="Projects"
-        lead="Three suits: hackathon entries, my own apps, and work for clients, including the tools I build with the CICS Balayan GitHub community."
+        lead="Four suits: my favourites, hackathon entries, my own apps, and work for clients, including the tools I build with the CICS Balayan GitHub community."
       />
 
       <div role="tablist" aria-label="Project categories" className="flex flex-wrap gap-3">
         {FILTERS.map((f) => {
           const on = filter === f.id;
-          const count = allItems.filter((it) => it.p.category === f.id).length;
+          const count = itemsFor(f.id).length;
           return (
             <button key={f.id} type="button" role="tab" aria-selected={on} onClick={() => setFilter(f.id)}
               className="relative rounded-full pl-2 pr-5 py-2 text-sm font-bold">
