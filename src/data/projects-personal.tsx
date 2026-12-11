@@ -52,7 +52,8 @@ export const personalProjects: Project[] = [
     cover: "/projects/freeway/overview.webp",
     logo: "/projects/freeway/logo.webp",
     platform: "Desktop",
-    isPrivate: true,
+    isPrivate: false,
+    githubUrl: "https://github.com/JasperRosales/freeway",
     techStack: ["Electron", "Node.js", "Docker", "OmniRoute", "FreeLLMAPI"],
     features: [
       "One button starts both services, fetches the free models, configures OpenCode and tests a real request",
@@ -99,8 +100,9 @@ export const personalProjects: Project[] = [
     cover: "/projects/flori/home.webp",
     platform: "Web",
     techStack: ["Next.js", "TypeScript", "Tailwind CSS", "shadcn/ui"],
-    isPrivate: true,
+    isPrivate: false,
     liveUrl: "https://flori-lovat.vercel.app",
+    githubUrl: "https://github.com/JasperRosales/Flori",
     features: [
       "Search by name, colour, or meaning",
       "Colour and stem-count meanings",
@@ -121,8 +123,9 @@ export const personalProjects: Project[] = [
     cover: "/projects/linux-learnings/home.png",
     platform: "Web",
     techStack: ["JavaScript", "HTML", "CSS"],
-    isPrivate: true,
+    isPrivate: false,
     liveUrl: "https://jasperrosales.github.io/linux-learnings/",
+    githubUrl: "https://github.com/JasperRosales/linux-learnings",
     features: [
       "47 lessons in 17 sections, in roadmap.sh/linux order, from first commands to Docker",
       "Every command shown with its real output — copy buttons, no simulated terminal",
@@ -144,8 +147,9 @@ export const personalProjects: Project[] = [
     cover: "/projects/rust-learnings/home.png",
     platform: "Web",
     techStack: ["JavaScript", "HTML", "CSS", "Rust"],
-    isPrivate: true,
+    isPrivate: false,
     liveUrl: "https://jasperrosales.github.io/rust-learnings/",
+    githubUrl: "https://github.com/JasperRosales/rust-learnings",
     features: [
       "68 lessons in 15 sections, plus an 11-lesson networking and sockets track",
       "400+ editable examples that run against the real Rust Playground",
@@ -168,8 +172,9 @@ export const personalProjects: Project[] = [
     cover: "/projects/stratos/home.png",
     platform: "CLI",
     techStack: ["Rust", "Tokio", "Axum", "SQLite", "Docker"],
-    isPrivate: true,
+    isPrivate: false,
     liveUrl: "https://stratos-wydv.onrender.com",
+    githubUrl: "https://github.com/JasperRosales/stratos",
     features: [
       "Auto-detected builds for Node, Rust, Python and static sites",
       "Process supervisor with auto-restart backoff, or a Docker driver that writes its own Dockerfiles",
@@ -215,7 +220,8 @@ export const personalProjects: Project[] = [
     cover: "/projects/authforge/home.png",
     platform: "API",
     techStack: ["Rust", "Axum", "PostgreSQL", "SQLx", "Argon2", "JWT"],
-    isPrivate: true,
+    isPrivate: false,
+    githubUrl: "https://github.com/JasperRosales/authforge",
     features: [
       "Multi-tenancy: per-app user pools, secrets and audience-bound tokens",
       "Rotating single-use refresh tokens with reuse detection and family revocation",
@@ -238,7 +244,8 @@ export const personalProjects: Project[] = [
     cover: "/projects/git-started/home.webp",
     platform: "Web",
     techStack: ["JavaScript", "HTML", "CSS", "Markdown"],
-    isPrivate: true,
+    isPrivate: false,
+    githubUrl: "https://github.com/JasperRosales/git-started",
     features: [
       "16 lessons in 7 groups, from setup to bisect and hooks",
       "A full pull-request workflow without opening the GitHub website",
@@ -262,6 +269,8 @@ export const personalProjects: Project[] = [
     logo: "/projects/tether/icon.svg",
     platform: "Desktop",
     techStack: ["Rust", "TypeScript", "JavaScript", "VS Code API", "MCP"],
+    isPrivate: false,
+    githubUrl: "https://github.com/JasperRosales/tether",
     features: [
       "Use ChatGPT, Claude, Gemini, DeepSeek, Grok and other web chats as coding agents",
       "Browser extension detects tool calls, runs them locally and returns results to the chat",
