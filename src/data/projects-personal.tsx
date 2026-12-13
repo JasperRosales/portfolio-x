@@ -246,6 +246,7 @@ export const personalProjects: Project[] = [
     techStack: ["JavaScript", "HTML", "CSS", "Markdown"],
     isPrivate: false,
     githubUrl: "https://github.com/JasperRosales/git-started",
+    liveUrl: "https://jasperrosales.github.io/git-started/",
     features: [
       "16 lessons in 7 groups, from setup to bisect and hooks",
       "A full pull-request workflow without opening the GitHub website",
