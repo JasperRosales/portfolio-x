@@ -164,9 +164,9 @@ export const personalProjects: Project[] = [
     category: "Personal",
     tagline: "A mini cloud platform in a single Rust binary",
     description:
-      "Deploy an app from a source directory and Stratos builds it, supervises the process, health-checks it, streams logs and tracks CPU and RAM.",
+      "Paste a git link and Stratos fetches the app, builds it, gives it an address and replaces it without downtime, with live logs, metrics and rollback in a web dashboard.",
     fullDescription:
-      "Stratos is a self-contained PaaS, like a tiny Heroku. Point it at a source directory and it auto-detects the stack — Node, Rust, Python or a static site — builds it, allocates a port and supervises the running process with auto-restart and graceful shutdown. A Docker driver can do the same job with auto-generated Dockerfiles. Health checks and CPU/RAM metrics run on a schedule, logs stream live over Server-Sent Events, and a full REST API with API-key auth ties it together, driven by a CLI: deploy, status, logs, stop, set-var.",
+      "Stratos is a self-contained PaaS, like a tiny Heroku. Give it a link to a git repository and it auto-detects the stack — Node, Rust, Python or a static site — builds it, gives it a stable address and supervises the running process. A new version takes over only once it accepts connections, so redeploys drop no requests, and a deploy that fails leaves the old version serving. Apps that crash, freeze or use too much memory are restarted, and on Linux local processes are kept out of each other's files with Landlock. A Docker driver can do the same job with auto-generated Dockerfiles. A dashboard built into the binary shows live metrics, logs and deployment history, and a CLI and a REST API with API-key auth cover the same ground.",
     icon: FaCloud,
     tint: "#00a2c7",
     cover: "/projects/stratos/home.png",
@@ -175,7 +175,8 @@ export const personalProjects: Project[] = [
     isPrivate: false,
     githubUrl: "https://github.com/JasperRosales/stratos",
     features: [
-      "Auto-detected builds for Node, Rust, Python and static sites",
+      "Deploys from a git link, with auto-detected builds for Node, Rust, Python and static sites",
+      "Zero-downtime redeploys and rollback behind a built-in gateway",
       "Process supervisor with auto-restart backoff, or a Docker driver that writes its own Dockerfiles",
       "Live log streaming over Server-Sent Events",
       "Health checks every 10s and CPU/RAM metrics every 5s, with 24h retention",
