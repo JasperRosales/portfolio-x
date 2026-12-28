@@ -166,14 +166,13 @@ export const personalProjects: Project[] = [
     description:
       "Deploy an app from a source directory and Stratos builds it, supervises the process, health-checks it, streams logs and tracks CPU and RAM.",
     fullDescription:
-      "Stratos is a self-contained PaaS, like a tiny Heroku. Point it at a source directory and it auto-detects the stack — Node, Rust, Python or a static site — builds it, allocates a port and supervises the running process with auto-restart and graceful shutdown. A Docker driver can do the same job with auto-generated Dockerfiles. Health checks and CPU/RAM metrics run on a schedule, logs stream live over Server-Sent Events, and a full REST API with API-key auth ties it together, driven by a CLI: deploy, status, logs, stop, set-var. It is deployed for real on Render's free plan.",
+      "Stratos is a self-contained PaaS, like a tiny Heroku. Point it at a source directory and it auto-detects the stack — Node, Rust, Python or a static site — builds it, allocates a port and supervises the running process with auto-restart and graceful shutdown. A Docker driver can do the same job with auto-generated Dockerfiles. Health checks and CPU/RAM metrics run on a schedule, logs stream live over Server-Sent Events, and a full REST API with API-key auth ties it together, driven by a CLI: deploy, status, logs, stop, set-var.",
     icon: FaCloud,
     tint: "#00a2c7",
     cover: "/projects/stratos/home.png",
     platform: "CLI",
     techStack: ["Rust", "Tokio", "Axum", "SQLite", "Docker"],
     isPrivate: false,
-    liveUrl: "https://stratos-wydv.onrender.com",
     githubUrl: "https://github.com/JasperRosales/stratos",
     features: [
       "Auto-detected builds for Node, Rust, Python and static sites",
